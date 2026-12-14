@@ -16,7 +16,7 @@
             />
           </div>
           <a
-            href=""
+            href="{{ route('articles.must_see_places') }}"
             class="spotlight-btn"
             aria-label="Read more Must-See Places in Subic"
           >
@@ -60,7 +60,7 @@
             />
           </div>
           <a
-            href=""
+            href="{{ route('articles.where_to_eat') }}"
             class="spotlight-btn"
             aria-label="Read more Where to Eat in Subic"
           >
@@ -104,7 +104,7 @@
             />
           </div>
           <a
-            href=""
+            href="{{ route('articles.cosplay_event') }}"
             class="spotlight-btn"
             aria-label="Read more Cosplay Event in Subic"
           >

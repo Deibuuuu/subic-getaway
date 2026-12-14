@@ -16,7 +16,7 @@
             />
           </div>
           <a
-            href=""
+            href="{{ route('articles.paradise_amusements') }}"
             class="spotlight-btn"
             aria-label="Read more Paradise Amusements"
           >
@@ -63,7 +63,7 @@
             />
           </div>
           <a
-            href=""
+            href="{{ route('articles.subic_safari') }}"
             class="spotlight-btn"
             aria-label="Read more Subic Safari"
           >
@@ -109,7 +109,7 @@
             />
           </div>
           <a
-            href=""
+            href="{{ route('articles.el_paso_pottery') }}"
             class="spotlight-btn"
             aria-label="Read more El Paso Pottery"
           >
@@ -155,7 +155,7 @@
             />
           </div>
           <a
-            href=""
+            href="{{ route('articles.historic_cathedral') }}"
             class="spotlight-btn"
             aria-label="Read more Historic Cathedral"
           >
