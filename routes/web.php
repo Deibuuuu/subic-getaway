@@ -2,8 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/home');
+// Static pages 
+Route::view('/', 'pages.home')->name('home');
 
-Route::get('/home', function () {
-    return view('home.index');
-})->name('home');
+
+
+
