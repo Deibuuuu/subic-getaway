@@ -17,12 +17,11 @@
 
       <nav class="nav-main">
         <ul>
-          <li><a href="">About Us</a></li>
-          <li><a href="">Hotels</a></li>
-          <li><a href="">Hotels &amp; Restaurants</a></li>
-          <li><a href="">Attractions</a></li>
-          <li><a href="">News &amp; Events</a></li>
-          <li><a href="">Contact Us</a></li>
+          <li><a href="{{ route('about') }}">About Us</a></li>
+          <li><a href="#">Hotels &amp; Restaurants</a></li>
+          <li><a href="{{ route('attractions') }}">Attractions</a></li>
+          <li><a href="{{ route('news-events') }}">News &amp; Events</a></li>
+          <li><a href="{{ route('contact') }}">Contact Us</a></li>
         </ul>
       </nav>
     </header>
@@ -66,12 +65,11 @@
       <div class="footer-container">
         <nav class="footer-nav">
           <ul>
-            <li><a href="">About Us</a></li>
-            <li><a href="">Hotels</a></li>
-            <li><a href="">Hotels &amp; Restaurants</a></li>
-            <li><a href="">Attractions</a></li>
-            <li><a href="">News &amp; Events</a></li>
-            <li><a href="">Contact Us</a></li>
+            <li><a href="{{ route('about') }}">About Us</a></li>
+            <li><a href="#">Hotels &amp; Restaurants</a></li>
+            <li><a href="{{ route('attractions') }}">Attractions</a></li>
+            <li><a href="{{ route('news-events') }}">News &amp; Events</a></li>
+            <li><a href="{{ route('contact') }}">Contact Us</a></li>
           </ul>
         </nav>
 
