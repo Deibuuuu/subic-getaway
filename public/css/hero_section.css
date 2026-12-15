@@ -1,0 +1,236 @@
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6rem, 12vh, 8rem) clamp(1rem, 4vw, 4.5rem)
+    clamp(2rem, 5vh, 3.5rem);
+  color: var(--color-text-main);
+  overflow: hidden;
+}
+
+.carousel-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.carousel-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(30, 30, 30, 0.5);
+}
+
+.bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-carousel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--overlay-top) 0%,
+    var(--overlay-mid) 60%,
+    var(--overlay-bottom) 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Hero Content Wrapper */
+.hero-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Info Area (Left Side Text) */
+.info-area {
+  flex: 0 0 38%;
+  max-width: 460px;
+}
+
+.info-area .subtitle {
+  font-family: var(--font-primary);
+  font-size: clamp(0.75rem, 0.68rem + 0.3vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: clamp(1.5px, 0.2vw, 2.5px);
+  text-transform: uppercase;
+  color: var(--color-text-muted-85);
+  margin-bottom: clamp(0.5rem, 1vh, 0.75rem);
+}
+
+.info-area .title {
+  font-family: var(--font-secondary);
+  font-size: clamp(2.2rem, 1.2rem + 4.5vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.08;
+  text-transform: uppercase;
+  color: var(--color-text-main);
+  margin-bottom: clamp(1rem, 2vh, 1.5rem);
+  letter-spacing: 1px;
+}
+
+.info-area .description {
+  font-family: var(--font-primary);
+  font-size: clamp(0.85rem, 0.78rem + 0.35vw, 1rem);
+  line-height: 1.65;
+  color: var(--color-text-muted-75);
+  max-width: 410px;
+}
+
+/* Slider Area & Cards (Right Side) */
+.slider-area {
+  flex: 0 0 58%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.cards-wrapper {
+  display: flex;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  width: clamp(150px, 13vw + 25px, 215px);
+  height: clamp(240px, 20vw + 40px, 330px);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 clamp(6px, 1.2vw + 3px, 10px) clamp(12px, 2.5vw + 4px, 30px)
+    var(--shadow-default);
+  flex-shrink: 0;
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 35px var(--shadow-hover);
+}
+
+.card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  background: linear-gradient(
+    to top,
+    var(--card-gradient-base) 0%,
+    var(--card-gradient-fade) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.card-content {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  color: var(--color-text-main);
+}
+
+.card-subtitle {
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--color-text-muted-75);
+  margin-bottom: 0.2rem;
+}
+
+.card-title {
+  font-family: var(--font-secondary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--color-text-main);
+  margin: 0;
+}
+
+/* Slider Controls (Arrows) */
+.controls {
+  display: flex;
+  align-items: center;
+  margin-right: 0;
+}
+
+.arrows {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.arrow-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
+  outline: none;
+}
+
+.arrow-btn img {
+  width: 48px;
+  height: 48px;
+  filter: var(--filter-icon-white);
+}
+
+.arrow-btn:hover {
+  transform: scale(1.08);
+  opacity: 0.85;
+}
+
+.arrow-btn:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
