@@ -4,6 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@yield('title', 'Subic Getaway')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ asset('css/global.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/hero_section.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/homepage.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/about_us.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/hotel_restaurants.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/attractions.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/news_events.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/contact_us.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/read_more.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/alerts_and_hotel_details.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/responsive.css') }}" />
   </head>
   <body>
     <header class="site-header">
@@ -31,7 +48,85 @@
       aria-roledescription="carousel"
       aria-label="Featured Image Slider"
     >
-    @yield('hero')
+      @hasSection('hero')
+        @yield('hero')
+      @else
+        <div class="carousel-bg">
+          <img
+            src="{{ asset('image/hotels/beach-resort-swimming-pool.jpg') }}"
+            alt="Beach resort swimming pool"
+            class="bg-img"
+          />
+        </div>
+
+        <div class="hero-container">
+          <div class="info-area">
+            <p class="subtitle">PHILIPPINES</p>
+            <h1 class="title">WELCOME TO<br />SUBIC</h1>
+            <p class="description">
+              Experience beautiful pool resorts, stunning mountain landscapes, and
+              unforgettable sunsets on the shoreline.
+            </p>
+          </div>
+
+          <div class="slider-area">
+            <ul class="cards-wrapper">
+              <li class="card">
+                <img
+                  src="{{ asset('image/places/mountain-view-landscape.jpg') }}"
+                  alt="Mountain Landscape"
+                  class="card-img"
+                />
+                <div class="card-content">
+                  <p class="card-subtitle">Top view</p>
+                  <h2 class="card-title">MOUNTAIN<br />LANDSCAPE</h2>
+                </div>
+              </li>
+              <li class="card">
+                <img
+                  src="{{ asset('image/places/sunset-beach-outrigger-boat.jpg') }}"
+                  alt="Sunset Beach"
+                  class="card-img"
+                />
+                <div class="card-content">
+                  <p class="card-subtitle">Shoreline</p>
+                  <h2 class="card-title">SUNSET<br />BEACH</h2>
+                </div>
+              </li>
+              <li class="card">
+                <img
+                  src="{{ asset('image/hotels/copacabana-palace-hotel.jpg') }}"
+                  alt="Hotel Copacabana"
+                  class="card-img"
+                />
+                <div class="card-content">
+                  <p class="card-subtitle">Places</p>
+                  <h2 class="card-title">HOTEL</h2>
+                </div>
+              </li>
+            </ul>
+
+            <div class="controls">
+              <div class="arrows">
+                <button type="button" aria-label="Previous Slide" class="arrow-btn">
+                  <img
+                    src="{{ asset('image/icons/arrow-left.svg') }}"
+                    alt="Previous Slide"
+                    aria-hidden="true"
+                  />
+                </button>
+                <button type="button" aria-label="Next Slide" class="arrow-btn">
+                  <img
+                    src="{{ asset('image/icons/arrow-right.svg') }}"
+                    alt="Next Slide"
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      @endif
     </section>
 
     <div class="content-wrapper">
