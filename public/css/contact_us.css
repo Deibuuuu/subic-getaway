@@ -1,0 +1,14 @@
+/* Introductory text styling above the contact form */
+.main-content > section > p {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2rem auto;
+  color: var(--color-text-body);
+  line-height: 1.7;
+}
+
+/* Specific styling for the multiple selection input in the contact form */
+.contact-form select[multiple] {
+  padding: 0.65rem 0.85rem;
+  height: auto;
+}
