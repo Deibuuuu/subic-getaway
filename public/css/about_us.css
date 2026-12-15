@@ -1,0 +1,27 @@
+/* Article Content & Typography */
+.about-page p {
+  text-align: justify;
+  text-indent: 10%;
+  line-height: 2.5;
+  margin-bottom: 1.5rem;
+}
+
+.about-page .secondary-title {
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+}
+
+/* Featured Image */
+.about-page-img {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.about-page-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
