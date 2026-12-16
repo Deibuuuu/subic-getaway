@@ -3,6 +3,10 @@
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\HotelController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\RoomController;
+use App\Http\Controllers\AuthController;
+
 
 
 // Static pages 
@@ -30,8 +34,48 @@ Route::get('/hotels', [HotelController::class, 'index'])
     ->name('hotels.index');
 Route::get('/hotels/{hotel}', [HotelController::class, 'show'])
     ->name('hotels.show');
+
 // Dynamic Bookings (Public)
 Route::get('/contact-us', [BookingController::class, 'create'])
     ->name('contact');
 Route::post('/bookings', [BookingController::class, 'store'])
     ->name('bookings.store');
+
+// Admin Login 
+Route::middleware('guest')->group(function () {
+    Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/admin/login', [AuthController::class, 'login'])
+        ->name('admin.login.attempt');
+});
+
+// Admin Portal (authenticated)
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Hotel CRUD
+    Route::get('/hotels', [AdminController::class, 'hotels'])->name('hotels.index');
+    Route::get('/hotels/create', [AdminController::class, 'createHotel'])->name('hotels.create');
+    Route::post('/hotels', [AdminController::class, 'storeHotel'])->name('hotels.store');
+    Route::get('/hotels/{hotel}/edit', [AdminController::class, 'editHotel'])->name('hotels.edit');
+    Route::put('/hotels/{hotel}', [AdminController::class, 'updateHotel'])->name('hotels.update');
+    Route::delete('/hotels/{hotel}', [AdminController::class, 'destroyHotel'])->name('hotels.destroy');
+    
+    // Hotel Rooms CRUD 
+    Route::get('/hotels/{hotel}/rooms', [RoomController::class, 'index'])->name('hotels.rooms.index');
+    Route::get('/hotels/{hotel}/rooms/create', [RoomController::class, 'create'])->name('hotels.rooms.create');
+    Route::post('/hotels/{hotel}/rooms', [RoomController::class, 'store'])->name('hotels.rooms.store');
+    Route::get('/hotels/{hotel}/rooms/{room}/edit', [RoomController::class, 'edit'])->name('hotels.rooms.edit');
+    Route::put('/hotels/{hotel}/rooms/{room}', [RoomController::class, 'update'])->name('hotels.rooms.update');
+    Route::delete('/hotels/{hotel}/rooms/{room}', [RoomController::class, 'destroy'])->name('hotels.rooms.destroy');
+    Route::patch('/hotels/{hotel}/rooms/{room}/restore', [RoomController::class, 'restore'])
+        ->withTrashed()
+        ->name('hotels.rooms.restore');
+    Route::delete('/hotels/{hotel}/rooms/{room}/force', [RoomController::class, 'forceDestroy'])
+        ->withTrashed()
+        ->name('hotels.rooms.force-destroy');
+
+    // Bookings
+    Route::get('/bookings', [AdminController::class, 'bookings'])->name('bookings.index');
+    Route::delete('/bookings/{booking}', [AdminController::class, 'destroyBooking'])->name('bookings.destroy');
+});
