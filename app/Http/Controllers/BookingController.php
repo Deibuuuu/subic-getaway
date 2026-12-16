@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Activity;
 use App\Models\Booking;
 use App\Models\Guest;
 use Illuminate\Http\RedirectResponse;
@@ -72,26 +71,20 @@ class BookingController extends Controller
                 $notes = $notes ? ($otherLine."\n".$notes) : $otherLine;
             }
 
-            $booking = Booking::create([
+            $preferredActivities = ! empty($validated['activities'])
+                ? array_values(array_unique($validated['activities']))
+                : null;
+
+            return Booking::create([
                 'guest_id' => $guest->id,
                 'desired_destination' => $validated['desired_destination'],
                 'date_of_arrival' => $validated['date_of_arrival'],
                 'date_of_return' => $validated['date_of_return'],
                 'adults_count' => $validated['adults_count'],
                 'children_count' => $validated['children_count'] ?? 0,
+                'preferred_activities' => $preferredActivities,
                 'notes' => $notes,
             ]);
-
-            if (! empty($validated['activities'])) {
-                $activityIds = collect($validated['activities'])
-                    ->unique()
-                    ->map(fn (string $name): int => Activity::firstOrCreate(['name' => $name])->id)
-                    ->all();
-
-                $booking->activities()->sync($activityIds);
-            }
-
-            return $booking;
         });
 
         return back()->with(

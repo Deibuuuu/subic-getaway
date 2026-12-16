@@ -108,7 +108,7 @@ class AdminController extends Controller
 
     public function bookings(): View
     {
-        $bookings = Booking::with(['guest', 'activities'])->latest()->get();
+        $bookings = Booking::with('guest')->latest()->get();
 
         return view('admin.bookings.index', compact('bookings'));
     }
