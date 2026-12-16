@@ -27,30 +27,17 @@
 
       <div class="form-group grid-2-col">
         <div>
-          <label for="city">City</label>
+          <label for="location">Your Location</label>
           <input
             type="text"
-            id="city"
-            name="city"
-            placeholder="Your City"
-            value="{{ old('city') }}"
+            id="location"
+            name="location"
+            placeholder="Your Location"
+            value="{{ old('location') }}"
             required
           />
         </div>
 
-        <div>
-          <label for="province">Province</label>
-          <input
-            type="text"
-            id="province"
-            name="province"
-            placeholder="Province"
-            value="{{ old('province') }}"
-          />
-        </div>
-      </div>
-
-      <div class="form-group grid-2-col">
         <div>
           <label for="destination">Desired Destination</label>
           <input
@@ -61,18 +48,6 @@
             value="{{ old('desired_destination') }}"
             required
           />
-        </div>
-
-        <div>
-          <label for="room-id">Preferred Room (Optional)</label>
-          <select id="room-id" name="room_id">
-            <option value="">Any / Not Sure Yet</option>
-            @foreach ($rooms as $room)
-              <option value="{{ $room->id }}" {{ (string) old('room_id') === (string) $room->id ? 'selected' : '' }}>
-                {{ $room->hotel?->name }} &mdash; {{ $room->name }} (Php {{ number_format((float) $room->price, 2) }})
-              </option>
-            @endforeach
-          </select>
         </div>
       </div>
 
@@ -133,9 +108,9 @@
       <div class="form-group">
         <label for="activities">Preferred Activities</label>
         <select id="activities" name="activities[]" multiple size="4">
-          @foreach ($activities as $activity)
-            <option value="{{ $activity->id }}" {{ in_array((string) $activity->id, array_map('strval', old('activities', []))) ? 'selected' : '' }}>
-              {{ $activity->name }}
+          @foreach (['Swimming', 'Surfing', 'Kayaking', 'Diving', 'Zoobic Safari', 'Ocean Adventure', 'Inflatable Island'] as $activity)
+            <option value="{{ $activity }}" {{ in_array($activity, old('activities', [])) ? 'selected' : '' }}>
+              {{ $activity }}
             </option>
           @endforeach
         </select>
