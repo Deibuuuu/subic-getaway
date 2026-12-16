@@ -199,6 +199,17 @@
                 <span>/</span>
                 <a href="tel:2523335">252 - 3335</a>
               </div>
+
+              <span class="separator">|</span>
+
+              <div class="contact-item">
+                <img
+                  src="{{ asset('image/icons/account.svg') }}"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <a href="{{ route('admin.index') }}">Admin Access</a>
+              </div>
             </div>
           </div>
 
