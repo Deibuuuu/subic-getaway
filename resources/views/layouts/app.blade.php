@@ -35,7 +35,7 @@
       <nav class="nav-main">
         <ul>
           <li><a href="{{ route('about') }}">About Us</a></li>
-          <li><a href="#">Hotels &amp; Restaurants</a></li>
+          <li><a href="{{ route('hotels-restaurants') }}">Hotels &amp; Restaurants</a></li>
           <li><a href="{{ route('attractions') }}">Attractions</a></li>
           <li><a href="{{ route('news-events') }}">News &amp; Events</a></li>
           <li><a href="{{ route('contact') }}">Contact Us</a></li>
@@ -48,9 +48,7 @@
       aria-roledescription="carousel"
       aria-label="Featured Image Slider"
     >
-      @hasSection('hero')
-        @yield('hero')
-      @else
+      @section('hero')
         <div class="carousel-bg">
           <img
             src="{{ asset('image/hotels/beach-resort-swimming-pool.jpg') }}"
@@ -126,8 +124,9 @@
             </div>
           </div>
         </div>
-      @endif
+      @show
     </section>
+  
 
     <div class="content-wrapper">
         <main id="main-content" class="main-content @yield('main_class')">
@@ -161,7 +160,7 @@
         <nav class="footer-nav">
           <ul>
             <li><a href="{{ route('about') }}">About Us</a></li>
-            <li><a href="#">Hotels &amp; Restaurants</a></li>
+            <li><a href="{{ route('hotels-restaurants') }}">Hotels &amp; Restaurants</a></li>
             <li><a href="{{ route('attractions') }}">Attractions</a></li>
             <li><a href="{{ route('news-events') }}">News &amp; Events</a></li>
             <li><a href="{{ route('contact') }}">Contact Us</a></li>

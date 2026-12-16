@@ -2,84 +2,6 @@
 
 @section('title', 'Home | Subic Getaway')
 
-@section('hero')
-    <div class="carousel-bg">
-        <img
-            src="{{ asset('image/hotels/beach-resort-swimming-pool.jpg') }}"
-            alt="Beach resort swimming pool"
-            class="bg-img"
-        />
-    </div>
-
-    <div class="hero-container">
-        <div class="info-area">
-            <p class="subtitle">PHILIPPINES</p>
-            <h1 class="title">WELCOME TO<br />SUBIC</h1>
-            <p class="description">
-            Experience beautiful pool resorts, stunning mountain landscapes, and
-            unforgettable sunsets on the shoreline.
-            </p>
-        </div>
-
-        <div class="slider-area">
-            <ul class="cards-wrapper">
-            <li class="card">
-                <img
-                src="{{ asset('image/places/mountain-view-landscape.jpg') }}"
-                alt="Mountain Landscape"
-                class="card-img"
-                />
-                <div class="card-content">
-                <p class="card-subtitle">Top view</p>
-                <h2 class="card-title">MOUNTAIN<br />LANDSCAPE</h2>
-                </div>
-            </li>
-            <li class="card">
-                <img
-                src="{{ asset('image/places/sunset-beach-outrigger-boat.jpg') }}"
-                alt="Sunset Beach"
-                class="card-img"
-                />
-                <div class="card-content">
-                <p class="card-subtitle">Shoreline</p>
-                <h2 class="card-title">SUNSET<br />BEACH</h2>
-                </div>
-            </li>
-            <li class="card">
-                <img
-                src="{{ asset('image/hotels/copacabana-palace-hotel.jpg') }}"
-                alt="Hotel Copacabana"
-                class="card-img"
-                />
-                <div class="card-content">
-                <p class="card-subtitle">Places</p>
-                <h2 class="card-title">HOTEL</h2>
-                </div>
-            </li>
-            </ul>
-
-            <div class="controls">
-            <div class="arrows">
-                <button type="button" aria-label="Previous Slide" class="arrow-btn">
-                <img
-                    src="{{ asset('image/icons/arrow-left.svg') }}"
-                    alt="Previous Slide"
-                    aria-hidden="true"
-                />
-                </button>
-                <button type="button" aria-label="Next Slide" class="arrow-btn">
-                <img
-                    src="{{ asset('image/icons/arrow-right.svg') }}"
-                    alt="Next Slide"
-                    aria-hidden="true"
-                />
-                </button>
-            </div>
-            </div>
-        </div>
-    </div>
-@endsection
-
 @section('content')
   <section>
     <article class="spotlight-post">
@@ -93,7 +15,7 @@
             />
           </div>
           <a
-            href="{"
+            href="{{ route('attractions') }}"
             class="spotlight-btn"
             aria-label="Read more about attractions"
           >
@@ -135,7 +57,7 @@
             />
           </div>
           <a
-            href=""
+            href="{{ route('hotels-restaurants') }}"
             class="spotlight-btn"
             aria-label="Read more about hotels and restaurants"
           >
@@ -165,7 +87,7 @@
       </div>
     </article>
 
-    <a href="" class="full-width-btn"
+    <a href="{{ route('news-events') }}" class="full-width-btn"
       ><span>Read More Articles...</span></a
     >
   </section>
@@ -224,7 +146,6 @@
   <div class="booking-card">
             <div class="booking-header">
               <h2>REQUEST BOOKING</h2>
-              <span class="header-tagline">Plan Your Tropical Escape</span>
             </div>
             <form action="#" method="POST" class="booking-form">
               @csrf
@@ -331,7 +252,7 @@
                 <label for="sidebar-pref-contact">Preferred Contact</label>
                 <select id="sidebar-pref-contact" name="preferred_contact" required>
                   <option value="Email Address" {{ old('preferred_contact', 'Email Address') === 'Email Address' ? 'selected' : '' }}>Email Address</option>
-                  <option value="Phone Call" {{ old('preferred_contact') === 'Phone Call' ? 'selected' : '' }}>Phone Call</option>
+                  <option value="Telephone" {{ old('preferred_contact') === 'Telephone' ? 'selected' : '' }}>Telephone</option>
                 </select>
               </div>
 

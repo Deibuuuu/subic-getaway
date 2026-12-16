@@ -11,33 +11,46 @@
       planning a trip. Just fill in the form below.
     </p>
 
-    <form action="#" method="POST" class="contact-form">
+    <form action="{{ route('bookings.store') }}" method="POST" class="contact-form">
       @csrf
       <div class="form-group">
         <label for="full-name">Your Name</label>
         <input
           type="text"
           id="full-name"
-          name="guest_name"
+          name="full_name"
           placeholder="Your Name"
-          value="{{ old('guest_name') }}"
+          value="{{ old('full_name') }}"
           required
         />
       </div>
 
       <div class="form-group grid-2-col">
         <div>
-          <label for="location">Your Location</label>
+          <label for="city">City</label>
           <input
             type="text"
-            id="location"
-            name="guest_location"
-            placeholder="Your Location"
-            value="{{ old('guest_location') }}"
+            id="city"
+            name="city"
+            placeholder="Your City"
+            value="{{ old('city') }}"
             required
           />
         </div>
 
+        <div>
+          <label for="province">Province</label>
+          <input
+            type="text"
+            id="province"
+            name="province"
+            placeholder="Province"
+            value="{{ old('province') }}"
+          />
+        </div>
+      </div>
+
+      <div class="form-group grid-2-col">
         <div>
           <label for="destination">Desired Destination</label>
           <input
@@ -48,6 +61,18 @@
             value="{{ old('desired_destination') }}"
             required
           />
+        </div>
+
+        <div>
+          <label for="room-id">Preferred Room (Optional)</label>
+          <select id="room-id" name="room_id">
+            <option value="">Any / Not Sure Yet</option>
+            @foreach ($rooms as $room)
+              <option value="{{ $room->id }}" {{ (string) old('room_id') === (string) $room->id ? 'selected' : '' }}>
+                {{ $room->hotel?->name }} &mdash; {{ $room->name }} (Php {{ number_format((float) $room->price, 2) }})
+              </option>
+            @endforeach
+          </select>
         </div>
       </div>
 
@@ -108,9 +133,9 @@
       <div class="form-group">
         <label for="activities">Preferred Activities</label>
         <select id="activities" name="activities[]" multiple size="4">
-          @foreach (['Swimming', 'Surfing', 'Kayaking', 'Diving', 'Zoobic Safari', 'Ocean Adventure', 'Inflatable Island'] as $activity)
-            <option value="{{ $activity }}" {{ in_array($activity, old('activities', [])) ? 'selected' : '' }}>
-              {{ $activity }}
+          @foreach ($activities as $activity)
+            <option value="{{ $activity->id }}" {{ in_array((string) $activity->id, array_map('strval', old('activities', []))) ? 'selected' : '' }}>
+              {{ $activity->name }}
             </option>
           @endforeach
         </select>
@@ -150,7 +175,7 @@
         <label for="contact-method">Preferred Form of Contact</label>
         <select id="contact-method" name="preferred_contact" required>
           <option value="Email Address" {{ old('preferred_contact', 'Email Address') === 'Email Address' ? 'selected' : '' }}>Email Address</option>
-          <option value="Phone Call" {{ old('preferred_contact') === 'Phone Call' ? 'selected' : '' }}>Phone Call</option>
+          <option value="Telephone" {{ old('preferred_contact') === 'Telephone' ? 'selected' : '' }}>Telephone</option>
         </select>
       </div>
 
@@ -170,26 +195,24 @@
 @endsection
 
 @section('sidebar')
-  <aside class="sidebar">
-    <div class="ad-container">
-      <div class="ad-box">
-        <img
-          src="{{ asset('image/advertisement/sale-discounts.jpg') }}"
-          alt="A smiling young woman looking upward with open palms against a white background as red square SALE signs float down around her"
-        />
-      </div>
-      <div class="ad-box">
-        <img
-          src="{{ asset('image/advertisement/open-house-sign.jpg') }}"
-          alt="A blue A-frame real estate sidewalk sign for Marketplace Sotheby's International Realty with white text pointing toward an open house and listing a phone number"
-        />
-      </div>
-      <div class="ad-box">
-        <img
-          src="{{ asset('image/advertisement/bailer-shells.jpg') }}"
-          alt="Bailer Shells, Product of Australia"
-        />
-      </div>
+  <div class="ad-container">
+    <div class="ad-box">
+      <img
+        src="{{ asset('image/advertisement/sale-discounts.jpg') }}"
+        alt="A smiling young woman looking upward with open palms against a white background as red square SALE signs float down around her"
+      />
     </div>
-  </aside>
+    <div class="ad-box">
+      <img
+        src="{{ asset('image/advertisement/open-house-sign.jpg') }}"
+        alt="A blue A-frame real estate sidewalk sign for Marketplace Sotheby's International Realty with white text pointing toward an open house and listing a phone number"
+      />
+    </div>
+    <div class="ad-box">
+      <img
+        src="{{ asset('image/advertisement/bailer-shells.jpg') }}"
+        alt="Bailer Shells, Product of Australia"
+      />
+    </div>
+  </div>
 @endsection
