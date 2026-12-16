@@ -9,12 +9,10 @@ class Guest extends Model
 {
     protected $fillable = [
         'full_name',
-        'city',
-        'province',
+        'location',
         'telephone',
         'email',
         'preferred_contact',
-
     ];
 
     public function bookings(): HasMany
