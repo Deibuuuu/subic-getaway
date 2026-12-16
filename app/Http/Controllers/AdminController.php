@@ -9,8 +9,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
-use PHPUnit\TestRunner\TestResult\TestRunnerTriggeredPhpunitDeprecationSubscriber;
-use Redirect;
 
 class AdminController extends Controller
 {
@@ -46,7 +44,7 @@ class AdminController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048']
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         $imagePath = null;
@@ -57,7 +55,7 @@ class AdminController extends Controller
         Hotel::create([
             'name' => $validated['name'],
             'description' => $validated['description'],
-            'image_path' => $imagePath
+            'image_path' => $imagePath,
         ]);
 
         return redirect()
@@ -89,6 +87,7 @@ class AdminController extends Controller
             'description' => $validated['description'],
             'image_path' => $imagePath,
         ]);
+
         return redirect()
             ->route('admin.hotels.index')
             ->with('admin_success', 'Hotel updated successfully.');
@@ -96,7 +95,7 @@ class AdminController extends Controller
 
     public function destroyHotel(Hotel $hotel): RedirectResponse
     {
-        if($hotel->image_path && Storage::disk('public')->exists($hotel->image_path)){
+        if ($hotel->image_path && Storage::disk('public')->exists($hotel->image_path)) {
             Storage::disk('public')->delete($hotel->image_path);
         }
 
@@ -109,7 +108,7 @@ class AdminController extends Controller
 
     public function bookings(): View
     {
-        $bookings = Booking::with(['guest', 'room.hotel', 'activities'])->latest()->get();
+        $bookings = Booking::with(['guest', 'activities'])->latest()->get();
 
         return view('admin.bookings.index', compact('bookings'));
     }
