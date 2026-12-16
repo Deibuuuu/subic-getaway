@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Booking extends Model
 {
@@ -15,6 +14,7 @@ class Booking extends Model
         'date_of_return',
         'adults_count',
         'children_count',
+        'preferred_activities',
         'notes',
     ];
 
@@ -23,16 +23,11 @@ class Booking extends Model
         'date_of_return' => 'date',
         'adults_count' => 'integer',
         'children_count' => 'integer',
+        'preferred_activities' => 'array',
     ];
 
     public function guest(): BelongsTo
     {
         return $this->belongsTo(Guest::class, 'guest_id');
-    }
-
-    public function activities(): BelongsToMany
-    {
-        return $this->belongsToMany(Activity::class, 'booking_activities', 'booking_id',
-            'activity_id');
     }
 }
