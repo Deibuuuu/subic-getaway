@@ -29,7 +29,7 @@ class AdminController extends Controller
 
     public function hotels(): View
     {
-        $hotels = Hotel::withCount('rooms')->orderBy('id')->get();
+        $hotels = Hotel::withCount(['rooms', 'features'])->orderBy('id')->get();
 
         return view('admin.hotels.index', compact('hotels'));
     }

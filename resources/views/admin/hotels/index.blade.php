@@ -6,7 +6,7 @@
   <div class="admin-page-header">
     <div>
       <h1 class="main-title admin-page-title">Hotels</h1>
-      <p class="admin-page-subtitle">Add, edit, remove hotels, or manage their rooms</p>
+      <p class="admin-page-subtitle">Add, edit, remove hotels, or manage their features, amenities, and rooms</p>
     </div>
     <a href="{{ route('admin.hotels.create') }}" class="submit-btn admin-add-btn">
       + Add Hotel
@@ -19,6 +19,7 @@
         <tr>
           <th>Image</th>
           <th>Name</th>
+          <th>Features &amp; Amenities</th>
           <th>Rooms</th>
           <th>Actions</th>
         </tr>
@@ -34,6 +35,11 @@
               />
             </td>
             <td class="admin-cell-bold">{{ $hotel->name }}</td>
+            <td>
+              <a href="{{ route('admin.hotels.features.index', $hotel) }}" class="admin-link--bold">
+                Manage Features ({{ $hotel->features_count }})
+              </a>
+            </td>
             <td>
               <a href="{{ route('admin.hotels.rooms.index', $hotel) }}" class="admin-link--bold">
                 Manage Rooms ({{ $hotel->rooms_count }})
@@ -58,7 +64,7 @@
           </tr>
         @empty
           <tr>
-            <td colspan="4" class="admin-table-empty">No hotels found.</td>
+            <td colspan="5" class="admin-table-empty">No hotels found.</td>
           </tr>
         @endforelse
       </tbody>

@@ -1,15 +1,14 @@
 <?php
 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\HotelController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AdminController;
+use App\Http\Controllers\HotelFeatureController;
 use App\Http\Controllers\RoomController;
-use App\Http\Controllers\AuthController;
+use Illuminate\Support\Facades\Route;
 
-
-
-// Static pages 
+// Static pages
 Route::view('/', 'pages.home')->name('home');
 Route::view('/about-us', 'pages.about')->name('about');
 Route::view('/attractions', 'pages.attractions')->name('attractions');
@@ -41,7 +40,7 @@ Route::get('/contact-us', [BookingController::class, 'create'])
 Route::post('/bookings', [BookingController::class, 'store'])
     ->name('bookings.store');
 
-// Admin Login 
+// Admin Login
 Route::middleware('guest')->group(function () {
     Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/admin/login', [AuthController::class, 'login'])
@@ -60,8 +59,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/hotels/{hotel}/edit', [AdminController::class, 'editHotel'])->name('hotels.edit');
     Route::put('/hotels/{hotel}', [AdminController::class, 'updateHotel'])->name('hotels.update');
     Route::delete('/hotels/{hotel}', [AdminController::class, 'destroyHotel'])->name('hotels.destroy');
-    
-    // Hotel Rooms CRUD 
+
+    // Hotel Rooms CRUD
     Route::get('/hotels/{hotel}/rooms', [RoomController::class, 'index'])->name('hotels.rooms.index');
     Route::get('/hotels/{hotel}/rooms/create', [RoomController::class, 'create'])->name('hotels.rooms.create');
     Route::post('/hotels/{hotel}/rooms', [RoomController::class, 'store'])->name('hotels.rooms.store');
@@ -74,6 +73,14 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::delete('/hotels/{hotel}/rooms/{room}/force', [RoomController::class, 'forceDestroy'])
         ->withTrashed()
         ->name('hotels.rooms.force-destroy');
+
+    // Hotel Features & Amenities CRUD
+    Route::get('/hotels/{hotel}/features', [HotelFeatureController::class, 'index'])->name('hotels.features.index');
+    Route::get('/hotels/{hotel}/features/create', [HotelFeatureController::class, 'create'])->name('hotels.features.create');
+    Route::post('/hotels/{hotel}/features', [HotelFeatureController::class, 'store'])->name('hotels.features.store');
+    Route::get('/hotels/{hotel}/features/{feature}/edit', [HotelFeatureController::class, 'edit'])->name('hotels.features.edit');
+    Route::put('/hotels/{hotel}/features/{feature}', [HotelFeatureController::class, 'update'])->name('hotels.features.update');
+    Route::delete('/hotels/{hotel}/features/{feature}', [HotelFeatureController::class, 'destroy'])->name('hotels.features.destroy');
 
     // Bookings
     Route::get('/bookings', [AdminController::class, 'bookings'])->name('bookings.index');
