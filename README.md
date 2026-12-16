@@ -1,58 +1,99 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Subic Getaway
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel 13 tourism and booking request web application for Subic Bay, featuring public destination pages, hotel/room/amenity listings, booking requests, and an authenticated Admin Portal.
 
-## About Laravel
+## Requirements
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP `^8.3`
+- Composer
+- MySQL or MariaDB (e.g., XAMPP / Laragon)
+- Node.js & npm (optional, for frontend asset tooling)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Setup Instructions
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 1. Clone the repository & install dependencies
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/Deibuuuu/subic-getaway.git
+cd subic-getaway
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Configure environment variables
 
-## Contributing
+Copy `.env.example` to `.env` and generate an application key:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Code of Conduct
+> **Windows PowerShell / CMD:** Use `copy .env.example .env` if `cp` is unavailable.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Update the database settings in `.env` to use MySQL/MariaDB:
 
-## Security Vulnerabilities
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=subic-getaway_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Import the database dump & run migrations
 
-## License
+Create the `subic-getaway_db` database and import [db_dump/subic-getaway_db.sql](db_dump/subic-getaway_db.sql) (this creates all tables—including `hotels`, `hotel_features`, `rooms`, `guests`, `bookings`, `users`, and `sessions`—along with sample hotel, feature, and room records):
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Via phpMyAdmin:** Create a database named `subic-getaway_db`, open the **Import** tab, and select `db_dump/subic-getaway_db.sql`.
+- **Via MySQL CLI:**
+
+```bash
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS \`subic-getaway_db\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root subic-getaway_db < db_dump/subic-getaway_db.sql
+```
+
+Then run migrations to ensure the `migrations` table and schema are up to date:
+
+```bash
+php artisan migrate
+```
+
+### 4. Link public storage
+
+Create the symbolic link from `public/storage` to `storage/app/public` so uploaded hotel, feature, and room images load properly:
+
+```bash
+php artisan storage:link
+```
+
+### 5. Seed the Admin account
+
+Run `AdminSeeder` to create the Admin Portal account:
+
+```bash
+php artisan db:seed --class=AdminSeeder
+```
+
+- **Admin email:** `admin@subicgetaway.test`
+- **Password:** You will be prompted interactively to enter a password of **at least 12 characters**.
+- If `admin@subicgetaway.test` already exists in the `users` table, the seeder will report `Admin account already exists.` and exit without overwriting it.
+
+### 6. Start the development server
+
+```bash
+php artisan serve
+```
+
+- **Public site:** http://localhost:8000
+- **Admin Portal login:** http://localhost:8000/admin/login (also accessible via **Admin Access** in the footer)
+
+Sign in using `admin@subicgetaway.test` and the password you set when running `AdminSeeder`.
+
+## Admin Portal Features
+
+- **Dashboard (`/admin`):** Summary counts for hotels, rooms, and bookings, plus recent booking requests.
+- **Hotels (`/admin/hotels`):** View, add, edit, and delete hotels.
+- **Features & Amenities (`/admin/hotels/{hotel}/features`):** View, add, edit, and delete features and amenities per hotel.
+- **Rooms (`/admin/hotels/{hotel}/rooms`):** View, add, edit, soft-delete, restore, and permanently delete rooms per hotel.
+- **Bookings (`/admin/bookings`):** Review and delete submitted guest booking requests.
